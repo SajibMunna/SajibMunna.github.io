@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Layout: split hero with record card, risk matrix, ruled experience ledger, case cards */
-:root{--bg:#f3f5f8;--card:#fff;--ink:#0e1b33;--mute:#53607a;--line:#d8deea;--accent:#2447e0;--on:#fff;
+/* Layout: hero with hanging ID badge, ticker, numbered sections, colour case panels */
+:root{--bg:#f9f8f4;--card:#fff;--ink:#0e1b33;--mute:#53607a;--line:#d8deea;--accent:#1f49ff;--on:#fff;
 --low:#cdeedb;--mid:#ffe6ad;--high:#ffc9c2;--cell:#0e1b33;
 --d:"Bricolage Grotesque",system-ui,sans-serif;--b:"IBM Plex Sans",system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1120;--card:#121a2d;--ink:#e9eefb;--mute:#9aa7c4;--line:#27324d;--accent:#8ea4ff;--on:#0b1120;--low:#173f2e;--mid:#574315;--high:#632a2a;--cell:#fff;color-scheme:dark}}
@@ -71,59 +71,95 @@ dt{color:var(--mute);font-size:14px}dd{font:800 28px var(--d);white-space:nowrap
 footer{padding:28px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:800px){.hero,.risk{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:1fr;gap:6px}header{position:static}section{padding:52px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-attachment:fixed}
+header{background:var(--card)}
+nav .cv{background:var(--accent);color:var(--on);border-radius:99px;padding:7px 16px;font-weight:600}
+.hero{align-items:start;grid-template-columns:1.4fr 1fr}
+h1{font-size:clamp(52px,9vw,112px);letter-spacing:-.04em}
+h1+h2{font-size:clamp(26px,3.6vw,40px);margin-top:18px}
+h2 u{text-decoration-color:var(--accent);text-decoration-thickness:4px;text-underline-offset:6px}
+.btn{border-radius:99px}
+.hang{display:flex;flex-direction:column;align-items:center;margin-top:-64px;transform-origin:top;transition:transform .5s}
+.hang:hover{transform:rotate(2.5deg)}
+.strap{width:26px;height:96px;background:var(--accent)}
+.badge{width:min(100%,320px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 50px #0e1b3326}
+.mono{display:grid;place-items:center;aspect-ratio:1.2;border-radius:14px;background:var(--accent);color:var(--on);font:800 96px var(--d);margin:14px 0}
+.badge h3{font-size:26px}.badge p{color:var(--mute);font-size:14px}
+.bar{height:34px;margin-top:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px)}
+.ticker{overflow:hidden;background:var(--cell);color:var(--card);white-space:nowrap;padding:14px 0;font:600 18px var(--d)}
+.ticker div{display:inline-block;animation:run 30s linear infinite}
+.ticker span{padding:0 28px}
+@keyframes run{to{transform:translateX(-50%)}}
+section h2 small{font:800 20px var(--m);color:var(--accent);margin-right:14px}
+.about{display:grid;grid-template-columns:1.6fr 1fr;gap:40px}
+.big{font:600 clamp(22px,2.6vw,30px)/1.35 var(--d);margin:14px 0 20px}
+.big b{color:var(--accent)}
+.side{display:grid;gap:14px;align-content:start}
+.side .card{padding:16px 20px}
+.side b,.num{display:block;font:500 12px var(--m);color:var(--mute);margin-bottom:4px}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.four p{color:var(--mute);margin-top:8px}
+.panel{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;background:#1f49ff;color:#fff;margin-bottom:24px;padding:10px}
+.panel>div{padding:30px}
+.panel .hl{background:#f9f8f4;color:#0e1b33;border-radius:16px;display:flex;flex-direction:column;justify-content:center}
+.hl strong{font:800 clamp(28px,3.6vw,44px)/1.15 var(--d)}
+.hl mark{background:#d9ff3f;color:#0e1b33;padding:0 6px}
+.panel a{color:#fff;font-weight:600}
+.panel p{margin:12px 0}
+.alt{background:#0e1b33;border:1px solid #38466b}
+.cvbox{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.end{text-align:center}
+.end h2{font-size:clamp(44px,8vw,96px)}
+.end .btns{justify-content:center;margin-top:24px}
+@media(max-width:800px){.hero,.about,.panel{grid-template-columns:minmax(0,1fr)}.hang{margin-top:0}.strap{height:40px}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}.hang:hover{transform:none}}
 </style>
 </head>
 <body>
-<header><nav class="wrap"><b>Sajib Munna</b><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a><button id="theme" type="button">Light / dark</button></nav></header>
-<main class="wrap">
-<div class="hero">
+<header><nav class="wrap"><b>Sajib Munna</b><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Work</a><a href="#skills">Skills</a><a href="#cv">CV</a><a href="#contact">Contact</a><button id="theme" type="button">Light / dark</button><a class="cv" href="Sajib%20Munna%20Risk%2C%20Compliance%20%20Governance%20CV.pdf" download="Sajib_Munna_CV.pdf">Download CV</a></nav></header>
+<main>
+<div class="wrap hero">
 <div>
-<p class="status">Coventry, UK · Eligible to work in the UK · Open to work worldwide</p>
-<h1>Sajib Hasan Munna.<br><span>I find the gap before the audit does.</span></h1>
-<p class="lead">Risk, compliance and governance professional with experience in healthcare, recruitment and workforce operations. I check evidence, test controls, escalate risks and keep records that stand up to scrutiny.</p>
-<div class="btns"><a class="btn main" href="#experience">See my experience</a><a class="btn" href="mailto:sajibmunna247@gmail.com">Email me</a></div>
+<p class="status">Open to work · Coventry, UK <span id="clock"></span></p>
+<h1>Meet Sajib.</h1>
+<h2>He finds compliance gaps <u>before the audit does.</u></h2>
+<p class="lead">Risk, compliance and governance professional with experience across healthcare, recruitment and workforce operations.</p>
+<div class="btns"><a class="btn main" href="#projects">See my work</a><a class="btn" href="Sajib%20Munna%20Risk%2C%20Compliance%20%20Governance%20CV.pdf" download="Sajib_Munna_CV.pdf">Download CV</a><a class="btn" href="#contact">Say hello</a></div>
 </div>
-<aside class="card record"><h2>Track record</h2><dl>
-<div><dt>Vetting cases a day<br>(target: 20)</dt><dd>25–30</dd></div>
-<div><dt>Vetting errors in current role</dt><dd>0</dd></div>
-<div><dt>Healthcare client authorisations processed</dt><dd>700+</dd></div>
-<div><dt>Employees onboarded on a programme I supported</dt><dd>400+</dd></div>
-</dl></aside>
+<div class="hang"><div class="strap"></div><div class="badge"><span class="num">ACCESS PASS · GRC</span><div class="mono">SM</div><h3>Sajib Hasan Munna</h3><p>Risk, Compliance &amp; Governance</p><p>Eligible to work in the UK</p><div class="bar"></div></div></div>
 </div>
-<section id="approach">
-<h2>How I assess risk</h2>
-<p class="intro">A worked example of likelihood and impact scoring. These are illustrative risks, not data from any employer. Switch views to see what the controls change.</p>
+<div class="ticker" aria-hidden="true"><div><span>Risk registers</span><span>•</span><span>Vetting &amp; screening</span><span>•</span><span>Control testing</span><span>•</span><span>GDPR &amp; PECR</span><span>•</span><span>Audit preparation</span><span>•</span><span>Gap analysis</span><span>•</span><span>Right to Work &amp; DBS</span><span>•</span><span>Risk registers</span><span>•</span><span>Vetting &amp; screening</span><span>•</span><span>Control testing</span><span>•</span><span>GDPR &amp; PECR</span><span>•</span><span>Audit preparation</span><span>•</span><span>Gap analysis</span><span>•</span><span>Right to Work &amp; DBS</span><span>•</span></div></div>
+<div class="wrap">
+<section id="about"><h2><small>01</small>About</h2>
+<div class="about"><div>
+<p class="big">Good compliance is more than a ticked box. I work where <b>evidence, controls and people</b> meet, so problems are caught and fixed early.</p>
+<p>I check documents, assess eligibility, test controls and escalate what does not add up. I keep risk registers and records that another person can follow and verify.</p>
+<p style="margin-top:14px">At Reed I lead vetting operations and support 7 recruiters with complex decisions. At Vynora I maintain the risk register, coordinate audit evidence and track corrective actions. I am continuing to develop in GRC and Microsoft Security.</p>
+</div><div class="side"><div class="card"><b>LOOKING FOR</b>Risk, compliance and governance roles</div><div class="card"><b>BASED IN</b>Coventry, UK. Open to work worldwide.</div><div class="card"><b>TOOLS</b>SharePoint, Microsoft Azure, Azure CLI</div><div class="card"><b>CERTIFICATION</b>Microsoft Azure Fundamentals (AZ-900)</div></div></div></section>
+<section><h2><small>02</small>What I do</h2><div class="four"><div class="card"><span class="num">ASSURE</span><h3>Vetting &amp; eligibility</h3><p>DBS, Right to Work, identity and authorisation checks, with progression stopped until requirements are met.</p></div><div class="card"><span class="num">ASSESS</span><h3>Risk &amp; controls</h3><p>Likelihood and impact scoring, control testing, gap analysis and action tracking.</p></div><div class="card"><span class="num">EVIDENCE</span><h3>Audit &amp; governance</h3><p>Audit preparation, compliance registers, policies and traceable records.</p></div><div class="card"><span class="num">PROTECT</span><h3>Data &amp; operations</h3><p>GDPR-aligned handling, supplier oversight and payroll discrepancy review.</p></div></div></section>
+<section id="approach"><h2><small>03</small>How I assess risk</h2>
+<p class="intro">A worked example with illustrative risks, not data from any employer. Switch views to see what the controls change.</p>
 <div class="risk">
 <div><div class="toggle"><button type="button" id="before" aria-pressed="false">Before controls</button><button type="button" id="after" aria-pressed="true">After controls</button></div>
 <div class="matrix" id="matrix" role="img" aria-label="Five by five risk matrix"></div>
 <p class="axis">Rows: likelihood. Columns: impact. 1 is lowest, 5 is highest.</p></div>
 <ul class="reg" id="reg"></ul>
-</div>
-</section>
-<section id="experience"><h2>Experience</h2><article class="job"><p class="when">Sep 2026 – now</p><div><h3>RTS Onboarding Specialist, Vetting &amp; Compliance Assurance</h3><p class="org">Reed · Coventry</p><ul><li>Complete 25–30 vetting cases a day against a target of 20, with 100% accuracy and zero vetting errors.</li><li>Run DBS, Right to Work, identity and supporting-document checks against organisational and client requirements.</li><li>Selected to lead vetting operations independently after a team restructure, supporting 7 recruiters on complex decisions.</li><li>Stop non-compliant cases progressing, escalate breaches and keep audit-ready records.</li></ul></div></article><article class="job"><p class="when">Jan 2026 – now</p><div><h3>Governance &amp; Compliance Coordinator</h3><p class="org">Vynora · Coventry</p><ul><li>Maintain a risk register covering likelihood, impact, controls, residual risk and mitigation actions.</li><li>Test control design and operating effectiveness, and track gap-analysis findings to remediation.</li><li>Coordinate audit evidence and report risk exposure to senior stakeholders.</li><li>Maintain compliance registers, governance policies, supplier records and GDPR-aligned procedures.</li></ul></div></article><article class="job"><p class="when">Aug 2025 – Jan 2026</p><div><h3>Workforce Planning Executive (fixed term)</h3><p class="org">Reed · Coventry</p><ul><li>Contributed to onboarding 400+ employees for a major Royal Mail / Parcelforce programme.</li><li>Tracked readiness, documentation and deployment compliance, and resolved discrepancies.</li></ul></div></article><article class="job"><p class="when">May 2024 – now</p><div><h3>Warehouse Operative (part-time)</h3><p class="org">Parcelforce Worldwide via Angard · Coventry</p><ul><li>Process national and international parcels, checking tracking, labelling and customs data.</li><li>Follow operational and safety controls in a high-volume international hub.</li></ul></div></article><article class="job"><p class="when">Jan 2023 – Oct 2023</p><div><h3>Program Coordinator</h3><p class="org">Tradition Choice · New York, remote</p><ul><li>Managed CDPAP authorisations for 210+ clients, verifying eligibility and supporting documents.</li><li>Reviewed payroll calculations and escalated errors for correction.</li></ul></div></article><article class="job"><p class="when">May 2021 – Nov 2022</p><div><h3>Intake Coordinator</h3><p class="org">C&amp;T Home Care Services · New York, remote</p><ul><li>Processed authorisations for 700+ healthcare clients.</li><li>Resolved discrepancies with care managers and MLTCs while handling confidential information.</li></ul></div></article></section>
-<section id="projects"><h2>Projects</h2>
-<p class="intro">Hands-on Azure work, documented with design decisions and mistakes included.</p>
-<div class="two">
-<!-- To add a project, copy one <article> block and change the text and link. -->
-<article class="card proj"><span class="id">Project 01 · Cloud networking</span><h3>Two-tier private network</h3>
-<p>A virtual network with separate web and app subnets, network security rules and a private DNS zone.</p>
-<p class="note">Found a security rule that looked correct in the portal but used the wrong address ranges, then fixed it with the Azure CLI.</p>
-<p>Configured, not yet tested with live traffic.</p>
-<ul class="tags"><li>VNet</li><li>NSG</li><li>Private DNS</li><li>Azure Budgets</li></ul>
-<a href="https://github.com/SajibMunna/azure-cloud-portfolio/tree/main/Projects/Project-01-Two-Tier-Network">Read the write-up</a></article>
-<article class="card proj"><span class="id">Project 00 · Cloud foundations</span><h3>Azure foundation</h3>
-<p>Resource group and storage account in UK South, with naming and tagging conventions used across the portfolio.</p>
-<p class="note">Enforced HTTPS-only transfer and disabled public blob access.</p>
-<ul class="tags"><li>Resource groups</li><li>Blob storage</li><li>Redundancy</li><li>Azure CLI</li></ul>
-<a href="https://github.com/SajibMunna/azure-cloud-portfolio/tree/main/Projects/Project-00-Azure-Foundation">Read the write-up</a></article>
 </div></section>
-<section id="skills"><h2>Skills</h2><div class="two"><div><h3>Compliance &amp; regulatory assurance</h3><ul class="tags"><li>Regulatory compliance</li><li>Eligibility verification</li><li>Authorisation validation</li><li>Vetting &amp; screening</li><li>Policy adherence</li><li>Compliance monitoring</li></ul></div><div><h3>Risk &amp; internal controls</h3><ul class="tags"><li>Risk identification &amp; assessment</li><li>Risk registers</li><li>Likelihood &amp; impact analysis</li><li>Control testing</li><li>Gap analysis</li><li>Corrective action tracking</li></ul></div><div><h3>Audit &amp; governance</h3><ul class="tags"><li>Audit preparation</li><li>Evidence management</li><li>Audit coordination</li><li>Compliance registers</li><li>Governance documentation</li><li>SharePoint</li></ul></div><div><h3>Operational &amp; financial controls</h3><ul class="tags"><li>Process compliance</li><li>Payroll discrepancy review</li><li>Data accuracy</li><li>Supplier oversight</li><li>Investigation &amp; escalation</li><li>Stakeholder coordination</li></ul></div></div></section>
-<section><h2>Certifications and training</h2><ul class="tags"><li>Microsoft Azure Fundamentals (AZ-900)</li><li>International Data Protection &amp; GDPR</li><li>GDPR and Data Protection</li><li>PECR</li><li>AI Compliance (UK &amp; EU)</li><li>Criminal Finances &amp; Fraud Act</li><li>Bribery Act</li><li>Modern Slavery</li><li>Compliance Essentials</li><li>Reed Compliance Journey</li><li>Safe, Ethical and Responsible Business</li><li>Health and Safety: Intro to Working Safely</li><li>DSE Awareness</li><li>Discrimination Awareness</li><li>Inclusive Workplace</li><li>Appropriate Behaviours in the Workplace</li></ul>
-<h2 style="margin-top:48px">Education</h2><h3>International Diploma in International Trade and Economics</h3><p class="intro">Jiangxi Institute of Foreign Studies, Nanchang, China · 2019 – 2022 · 89.41%</p></section>
-<section id="contact"><h2>Let's talk</h2><p class="intro">I'm open to risk, compliance and governance roles.</p>
-<div class="btns"><a class="btn main" href="mailto:sajibmunna247@gmail.com">sajibmunna247@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/sajib-munna">LinkedIn</a><a class="btn" href="https://github.com/SajibMunna">GitHub</a></div></section>
+<section id="experience"><h2><small>04</small>Experience</h2><article class="job"><p class="when">Sep 2026 – now</p><div><h3>RTS Onboarding Specialist, Vetting &amp; Compliance Assurance</h3><p class="org">Reed · Coventry</p><ul><li>Complete 25–30 vetting cases a day against a target of 20, with 100% accuracy and zero vetting errors.</li><li>Run DBS, Right to Work, identity and supporting-document checks against organisational and client requirements.</li><li>Selected to lead vetting operations independently after a team restructure, supporting 7 recruiters on complex decisions.</li><li>Stop non-compliant cases progressing, escalate breaches and keep audit-ready records.</li></ul></div></article><article class="job"><p class="when">Jan 2026 – now</p><div><h3>Governance &amp; Compliance Coordinator</h3><p class="org">Vynora · Coventry</p><ul><li>Maintain a risk register covering likelihood, impact, controls, residual risk and mitigation actions.</li><li>Test control design and operating effectiveness, and track gap-analysis findings to remediation.</li><li>Coordinate audit evidence and report risk exposure to senior stakeholders.</li><li>Maintain compliance registers, governance policies, supplier records and GDPR-aligned procedures.</li></ul></div></article><article class="job"><p class="when">Aug 2025 – Jan 2026</p><div><h3>Workforce Planning Executive (fixed term)</h3><p class="org">Reed · Coventry</p><ul><li>Contributed to onboarding 400+ employees for a major Royal Mail / Parcelforce programme.</li><li>Tracked readiness, documentation and deployment compliance, and resolved discrepancies.</li></ul></div></article><article class="job"><p class="when">May 2024 – now</p><div><h3>Warehouse Operative (part-time)</h3><p class="org">Parcelforce Worldwide via Angard · Coventry</p><ul><li>Process national and international parcels, checking tracking, labelling and customs data.</li><li>Follow operational and safety controls in a high-volume international hub.</li></ul></div></article><article class="job"><p class="when">Jan 2023 – Oct 2023</p><div><h3>Program Coordinator</h3><p class="org">Tradition Choice · New York, remote</p><ul><li>Managed CDPAP authorisations for 210+ clients, verifying eligibility and supporting documents.</li><li>Reviewed payroll calculations and escalated errors for correction.</li></ul></div></article><article class="job"><p class="when">May 2021 – Nov 2022</p><div><h3>Intake Coordinator</h3><p class="org">C&amp;T Home Care Services · New York, remote</p><ul><li>Processed authorisations for 700+ healthcare clients.</li><li>Resolved discrepancies with care managers and MLTCs while handling confidential information.</li></ul></div></article></section>
+<section id="projects"><h2><small>05</small>Selected work</h2>
+<p class="intro">Hands-on Azure projects, documented with decisions and mistakes included.</p>
+<div class="panel"><div class="hl"><span class="num">PROJECT 01 · CLOUD NETWORKING</span><strong>The rule looked right. <mark>It was not.</mark></strong></div><div><h3>Two-tier private network</h3><p><b>Problem:</b> keep the app layer private so only the web layer can reach it.</p><p><b>What I did:</b> built separate subnets, security rules and private DNS, then found a rule using the wrong address ranges and fixed it with the Azure CLI.</p><p><b>Status:</b> configured, not yet tested with live traffic.</p><a href="https://github.com/SajibMunna/azure-cloud-portfolio/tree/main/Projects/Project-01-Two-Tier-Network">Read the case study →</a></div></div>
+<div class="panel alt"><div class="hl"><span class="num">PROJECT 00 · CLOUD FOUNDATIONS</span><strong>Private <mark>by default.</mark></strong></div><div><h3>Azure foundation</h3><p><b>Goal:</b> learn the core building blocks by creating them.</p><p><b>What I did:</b> set up a resource group and storage account in UK South, applied tags, enforced HTTPS and disabled public blob access.</p><a href="https://github.com/SajibMunna/azure-cloud-portfolio/tree/main/Projects/Project-00-Azure-Foundation">Read the case study →</a></div></div></section>
+<section id="skills"><h2><small>06</small>Skills</h2><div class="two"><div><h3>Compliance &amp; regulatory assurance</h3><ul class="tags"><li>Regulatory compliance</li><li>Eligibility verification</li><li>Authorisation validation</li><li>Vetting &amp; screening</li><li>Policy adherence</li><li>Compliance monitoring</li></ul></div><div><h3>Risk &amp; internal controls</h3><ul class="tags"><li>Risk identification &amp; assessment</li><li>Risk registers</li><li>Likelihood &amp; impact analysis</li><li>Control testing</li><li>Gap analysis</li><li>Corrective action tracking</li></ul></div><div><h3>Audit &amp; governance</h3><ul class="tags"><li>Audit preparation</li><li>Evidence management</li><li>Audit coordination</li><li>Compliance registers</li><li>Governance documentation</li><li>SharePoint</li></ul></div><div><h3>Operational &amp; financial controls</h3><ul class="tags"><li>Process compliance</li><li>Payroll discrepancy review</li><li>Data accuracy</li><li>Supplier oversight</li><li>Investigation &amp; escalation</li><li>Stakeholder coordination</li></ul></div></div></section>
+<section><h2><small>07</small>Training and education</h2><ul class="tags"><li>Microsoft Azure Fundamentals (AZ-900)</li><li>International Data Protection &amp; GDPR</li><li>GDPR and Data Protection</li><li>PECR</li><li>AI Compliance (UK &amp; EU)</li><li>Criminal Finances &amp; Fraud Act</li><li>Bribery Act</li><li>Modern Slavery</li><li>Compliance Essentials</li><li>Reed Compliance Journey</li><li>Safe, Ethical and Responsible Business</li><li>Health and Safety: Intro to Working Safely</li><li>DSE Awareness</li><li>Discrimination Awareness</li><li>Inclusive Workplace</li><li>Appropriate Behaviours in the Workplace</li></ul>
+<h3 style="margin-top:36px">International Diploma in International Trade and Economics</h3><p class="intro">Jiangxi Institute of Foreign Studies, Nanchang, China · 2019 – 2022 · 89.41%</p></section>
+<section id="cv"><h2><small>08</small>CV</h2><div class="card cvbox"><div><h3>The full picture on two pages</h3><p>Experience, skills, training and education as a PDF.</p></div><div class="btns"><a class="btn main" href="Sajib%20Munna%20Risk%2C%20Compliance%20%20Governance%20CV.pdf" download="Sajib_Munna_CV.pdf">Download CV</a><a class="btn" href="Sajib%20Munna%20Risk%2C%20Compliance%20%20Governance%20CV.pdf">View in browser</a></div></div></section>
+<section id="contact" class="end"><h2>Let's talk.</h2><p>Hiring for risk, compliance or governance? I'd love to hear from you.</p><div class="btns"><a class="btn main" href="mailto:sajibmunna247@gmail.com">sajibmunna247@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/sajib-munna">LinkedIn</a><a class="btn" href="https://github.com/SajibMunna">GitHub</a></div></section>
+</div>
 </main>
 <footer class="wrap">© 2026 Sajib Hasan Munna</footer>
+<script>document.getElementById("clock").textContent="· "+new Date().toLocaleTimeString("en-GB",{timeZone:"Europe/London",hour:"2-digit",minute:"2-digit"});</script>
 <script>
 const R=[["R1","Worker starts without verified Right to Work",[4,5],[1,5],"Block deployment until documents are verified."],
 ["R2","DBS evidence missing from a file",[4,4],[2,4],"Check the file before approval and escalate gaps."],

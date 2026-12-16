@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Workflow automations built by Sajib Munna for Vynora: n8n, webhooks, Google Sheets, Notion and email.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI &amp; Automation | Sajib Hasan Munna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: hero with hanging ID badge, ticker, numbered sections, colour case panels */
+:root{--bg:#f9f8f4;--card:#fff;--ink:#0e1b33;--mute:#53607a;--line:#d8deea;--accent:#1f49ff;--on:#fff;
+--low:#cdeedb;--mid:#ffe6ad;--high:#ffc9c2;--cell:#0e1b33;
+--d:"Bricolage Grotesque",system-ui,sans-serif;--b:"IBM Plex Sans",system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1120;--card:#121a2d;--ink:#e9eefb;--mute:#9aa7c4;--line:#27324d;--accent:#8ea4ff;--on:#0b1120;--low:#173f2e;--mid:#574315;--high:#632a2a;--cell:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1120;--card:#121a2d;--ink:#e9eefb;--mute:#9aa7c4;--line:#27324d;--accent:#8ea4ff;--on:#0b1120;--low:#173f2e;--mid:#574315;--high:#632a2a;--cell:#fff;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--b)}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding-top:12px;padding-bottom:12px}
+nav b{font:800 18px var(--d);margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:14px}
+button{font:500 14px var(--b);cursor:pointer;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 14px}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+h1,h2,h3{font-family:var(--d);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,74px);font-weight:800;letter-spacing:-.025em}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+h3{font-size:20px;font-weight:600}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
+.status{font:500 13px var(--m);color:var(--mute);margin-bottom:18px}
+.lead{font-size:19px;color:var(--mute);max-width:54ch;margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{padding:11px 20px;border-radius:6px;text-decoration:none;font-weight:600;border:1px solid var(--accent)}
+.btn.main{background:var(--accent);color:var(--on)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.record h2{font:500 13px var(--m);color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:12px}
+.record dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding:14px 0}
+.record div:last-child{border:0;padding-bottom:0}
+dt{color:var(--mute);font-size:14px}dd{font:800 28px var(--d);white-space:nowrap}
+.intro{color:var(--mute);max-width:62ch;margin-bottom:30px}
+.risk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.matrix{display:grid;grid-template-columns:24px repeat(5,minmax(0,1fr));gap:4px;font:500 12px var(--m)}
+.matrix i{font-style:normal;color:var(--mute);display:grid;place-items:center}
+.matrix span{aspect-ratio:1.35;border-radius:5px;display:flex;flex-wrap:wrap;gap:3px;align-items:center;justify-content:center}
+.l{background:var(--low)}.md{background:var(--mid)}.h{background:var(--high)}
+.matrix em{font-style:normal;background:var(--cell);color:var(--card);border-radius:4px;padding:1px 4px}
+.axis{font:12px var(--m);color:var(--mute);margin-top:8px}
+.toggle{display:flex;gap:8px;margin-bottom:16px}
+.reg{list-style:none}
+.reg li{border-top:1px solid var(--line);padding:12px 0}
+.reg b{font:500 13px var(--m);margin-right:10px}
+.reg p{color:var(--mute);font-size:14px}
+.job{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+.when{font:500 13px var(--m);color:var(--mute);padding-top:4px}
+.org{color:var(--accent);font-weight:500;margin:4px 0 10px}
+.job ul{padding-left:18px;max-width:68ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.proj{display:flex;flex-direction:column;gap:14px}
+.proj .id{font:500 13px var(--m);color:var(--mute)}
+.proj p{color:var(--mute)}
+.proj .note{color:var(--ink);border-left:3px solid var(--accent);padding-left:12px}
+.proj a{margin-top:auto;font-weight:600}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tags li{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:4px 10px;font-size:14px}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:800px){.hero,.risk{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:1fr;gap:6px}header{position:static}section{padding:52px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-attachment:fixed}
+header{background:var(--card)}
+nav .cv{background:var(--accent);color:var(--on);border-radius:99px;padding:7px 16px;font-weight:600}
+.hero{align-items:start;grid-template-columns:1.4fr 1fr}
+h1{font-size:clamp(52px,9vw,112px);letter-spacing:-.04em}
+h1+h2{font-size:clamp(26px,3.6vw,40px);margin-top:18px}
+h2 u{text-decoration-color:var(--accent);text-decoration-thickness:4px;text-underline-offset:6px}
+.btn{border-radius:99px}
+.hang{display:flex;flex-direction:column;align-items:center;margin-top:-64px;transform-origin:top;transition:transform .5s}
+.hang:hover{transform:rotate(2.5deg)}
+.strap{width:26px;height:96px;background:var(--accent)}
+.badge{width:min(100%,320px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 50px #0e1b3326}
+.mono{display:grid;place-items:center;aspect-ratio:1.2;border-radius:14px;background:var(--accent);color:var(--on);font:800 96px var(--d);margin:14px 0}
+.badge h3{font-size:26px}.badge p{color:var(--mute);font-size:14px}
+.bar{height:34px;margin-top:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 9px,transparent 9px 11px)}
+.ticker{overflow:hidden;background:var(--cell);color:var(--card);white-space:nowrap;padding:14px 0;font:600 18px var(--d)}
+.ticker div{display:inline-block;animation:run 30s linear infinite}
+.ticker span{padding:0 28px}
+@keyframes run{to{transform:translateX(-50%)}}
+section h2 small{font:800 20px var(--m);color:var(--accent);margin-right:14px}
+.about{display:grid;grid-template-columns:1.6fr 1fr;gap:40px}
+.big{font:600 clamp(22px,2.6vw,30px)/1.35 var(--d);margin:14px 0 20px}
+.big b{color:var(--accent)}
+.side{display:grid;gap:14px;align-content:start}
+.side .card{padding:16px 20px}
+.side b,.num{display:block;font:500 12px var(--m);color:var(--mute);margin-bottom:4px}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px}
+.four p{color:var(--mute);margin-top:8px}
+.panel{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;background:#1f49ff;color:#fff;margin-bottom:24px;padding:10px}
+.panel>div{padding:30px}
+.panel .hl{background:#f9f8f4;color:#0e1b33;border-radius:16px;display:flex;flex-direction:column;justify-content:center}
+.hl strong{font:800 clamp(28px,3.6vw,44px)/1.15 var(--d)}
+.hl mark{background:#d9ff3f;color:#0e1b33;padding:0 6px}
+.panel a{color:#fff;font-weight:600}
+.panel p{margin:12px 0}
+.alt{background:#0e1b33;border:1px solid #38466b}
+.cvbox{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.end{text-align:center}
+.end h2{font-size:clamp(44px,8vw,96px)}
+.end .btns{justify-content:center;margin-top:24px}
+@media(max-width:800px){.hero,.about,.panel{grid-template-columns:minmax(0,1fr)}.hang{margin-top:0}.strap{height:40px}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none}.hang:hover{transform:none}}
+
+h1{font-size:clamp(40px,6vw,72px)}
+.net{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin:28px 0 16px}
+.node{border:2px solid var(--ink);border-radius:10px;padding:14px;font-weight:600;text-align:center}
+.node small{display:block;font:12px var(--m);color:var(--mute)}
+.wire{position:relative;height:4px;background:var(--line)}
+.wire i{position:absolute;top:-6px;left:0;width:16px;height:16px;border-radius:50%;background:var(--accent)}
+.wire.ok i{left:calc(100% - 16px);background:#16a34a;transition:left .8s}
+.wire.no i{left:calc(50% - 8px);background:#dc2626;transition:left .4s}
+#out{font:14px var(--m);min-height:3.2em}
+#tries button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+.rail{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:3}
+@media(max-width:500px){.net{grid-template-columns:1fr}.wire{width:4px;height:50px;margin:auto}.wire i,.wire.ok i,.wire.no i{left:-6px}.wire.ok i{top:34px}.wire.no i{top:17px}}
+.role{font:600 clamp(17px,2vw,22px) var(--d);color:var(--accent);margin-bottom:10px}
+.roles{font-size:14px;color:var(--mute);margin-top:20px;max-width:60ch}
+.tag{display:inline-block;font:500 12px var(--m);border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:2px 10px;margin-bottom:12px}
+.shows{font-size:14px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font:500 12px var(--m);color:var(--mute)}
+#net{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35}
+nav{gap:6px 12px}nav a,nav button{font-size:13px}nav .cv{font-size:13px;padding:6px 12px}
+section,.pillars{scroll-margin-top:90px}
+.typed{font:13px var(--m);color:var(--mute);margin-bottom:14px;min-height:1.6em}
+.typed span{color:var(--ink);border-right:2px solid var(--accent);padding-right:2px}
+.pillars{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px;margin-bottom:56px}
+.pillars a{text-decoration:none;color:var(--ink)}
+.card.main{border:2px solid var(--accent)}
+.pillars p{color:var(--mute);margin-top:8px;font-size:14px}
+.sub{margin-bottom:18px}
+.case{margin-bottom:24px}
+.case p{margin-top:12px}
+.case img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0;font:13px var(--m)}
+.flow span{border:1px solid var(--accent);border-radius:6px;padding:4px 10px}
+.flow i{font-style:normal;color:var(--accent)}
+.gov{border-left:3px solid var(--accent);padding-left:12px;color:var(--mute)}
+#learning{padding-bottom:0}
+.qa{position:fixed;right:16px;bottom:16px;z-index:4;max-width:min(320px,calc(100vw - 32px));text-align:right}
+.qa>button{background:var(--accent);color:var(--on);border-radius:99px;box-shadow:0 8px 24px #0004}
+.panel2{text-align:left;margin-bottom:10px;box-shadow:0 16px 40px #0004;padding:16px}
+.panel2 button{display:block;width:100%;text-align:left;margin-bottom:6px}
+#ans{font-size:14px;margin-top:8px}
+@media(max-width:800px){.pillars{grid-template-columns:1fr}}
+.hero{grid-template-columns:1fr}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;z-index:9;background:var(--card);padding:8px 14px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.slot,.shot{border:1px dashed var(--line);border-radius:10px;min-height:120px}
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;color:var(--mute);padding:14px}
+.shot{border-style:solid;padding:8px;font-size:13px;text-align:center}
+.pending{font:12px var(--m);color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+.next{margin:28px 0 14px}
+.hero{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.console{background:#0e1b33;color:#e9eefb;border:1px solid #38466b;border-radius:14px;padding:22px;box-shadow:0 24px 50px #0e1b3333}
+.console h2{font:600 14px var(--m);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;border-bottom:1px solid #38466b;padding-bottom:12px}
+.console h3{font-size:16px;margin-top:16px}
+.console .src{font-size:13px;color:#aab6d3;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;color:#cbd5ee}
+.stats div{border:1px solid #38466b;border-radius:10px;padding:10px}
+.stats b{display:block;font:800 24px var(--d);color:#6ee7a8}
+.console ul{list-style:none;font-size:14px}
+.console li{padding:5px 0;border-bottom:1px dashed #38466b}
+.console .open{margin-top:14px;background:none;color:#e9eefb;border-color:#38466b}
+.roles2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px}
+.role2{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.role2:hover{border-color:var(--accent)}
+.role2.lead2{grid-column:1/-1;border:2px solid var(--accent)}
+.role2 .open{margin-top:auto;color:var(--accent)}
+.role2 .open::after{content:"";position:absolute;inset:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog{margin:auto;width:min(720px,94vw);max-height:88vh;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#0009}
+.dbody{padding:24px}
+.dbody form{float:right;margin-left:12px}
+.dbody h4{margin:20px 0 6px;font:600 13px var(--m);text-transform:uppercase;color:var(--accent)}
+.dbody ul{padding-left:18px}
+body:has(dialog[open]){overflow:hidden}
+.facts{margin-top:8px}
+.facts dd{font:400 16px var(--b);white-space:normal}
+.facts div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.case details{margin-top:12px}
+.case summary{cursor:pointer;color:var(--accent)}
+.shot{display:block;margin-top:14px}
+.done{font:600 12px var(--m);text-transform:uppercase;color:var(--accent);margin-top:12px}
+.four .done{color:var(--accent)}
+.know,.four .know{color:var(--mute)}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:500px){.facts div{grid-template-columns:1fr;gap:2px}}
+.console ul b{color:#6ee7a8}
+.tbc{color:var(--mute);font-size:14px}
+.slot{margin-top:12px;min-height:90px}
+.stats small{display:block;margin-top:6px;font:11px var(--m);color:#aab6d3}
+.portrait{width:100%;max-width:340px;justify-self:center}
+.portrait img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+.outside{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:360px;margin:32px auto 0}
+.outside img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.alist{list-style:none;padding:0;margin:0}.alist li{border-top:1px solid var(--line);padding:16px 0}.alist b{display:block;font:600 19px var(--d)}.alist .flow{margin:8px 0}.alist p{margin:0;color:var(--mute)}.tophead{margin-bottom:8px}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap"><b>Sajib Munna</b><a href="index.html">&larr; Portfolio</a><a href="index.html#automation">Summary</a><a href="index.html#contact">Contact &amp; CV</a><button id="theme" type="button">Light / dark</button><a class="cv" href="Sajib%20Munna%20Risk%2C%20Compliance%20%20Governance%20CV.pdf" download="Sajib_Munna_CV.pdf">Download CV</a></nav></header>
+<main id="main" class="wrap"><section id="automation"><p class="tag">Business projects built for Vynora</p><h1 style="font:700 clamp(30px,4vw,44px)/1.15 var(--d);margin:10px 0 14px">AI &amp; Automation</h1><p class="intro">Rule-based lead-handling workflows, each with its own trigger, processing and output. None has an AI step. I add new ones here as I build them.</p><article class="card case"><span class="num">SYSTEM 01 · FORM ALERTS</span><h3>Google Form Lead Alerts</h3><a class="shot" href="Screenshot%202026-12-13%20162518.png"><img src="Screenshot%202026-12-13%20162518.png" width="2406" height="1252" alt="n8n workflow: a Google Sheets new-row trigger passes to an If condition, which sends emails on two routes" loading="lazy"><span>Full workflow architecture (open full size)</span></a><div class="flow"><span>Google Forms</span><i>→</i><span>Google Sheets</span><i>→</i><span>n8n</span><i>→</i><span>Email</span></div><dl class="facts"><div><dt>Business problem</dt><dd>Form enquiries need to be noticed and answered without checking the sheet by hand.</dd></div><div><dt>Trigger</dt><dd>A new row is added to the Google Sheet that collects form responses.</dd></div><div><dt>Processing</dt><dd>n8n checks the row with an If condition.</dd></div><div><dt>Output</dt><dd>One route emails the business and the lead. The other emails the lead.</dd></div><div><dt>Tools</dt><dd>Google Forms, Google Sheets, n8n, email</dd></div><div><dt>My part</dt><dd>Designed and built the workflow at Vynora's request.</dd></div></dl><details><summary>Governance checks I would apply</summary><p>A clear privacy notice on the form, restricted sheet sharing and a named owner for each alert.</p></details><!-- To add later: testing evidence and successful output --></article><article class="card case"><span class="num">SYSTEM 02 · LEAD CAPTURE</span><h3>Premium Webhook Lead System</h3><a class="shot" href="Screenshot%202026-12-13%20162244.png"><img src="Screenshot%202026-12-13%20162244.png" width="2397" height="1285" alt="n8n workflow: a webhook passes to a timestamp step and an If condition, which appends rows in Google Sheets and sends emails on two routes" loading="lazy"><span>Full workflow architecture (open full size)</span></a><div class="flow"><span>Webhook</span><i>→</i><span>n8n</span><i>→</i><span>Google Sheets</span><i>→</i><span>Email</span></div><dl class="facts"><div><dt>Business problem</dt><dd>Incoming leads need a record, with follow-up emails that match their route.</dd></div><div><dt>Trigger</dt><dd>A webhook receives a lead.</dd></div><div><dt>Processing</dt><dd>n8n adds a timestamp, and an If condition chooses one of two routes that each append a row in Google Sheets.</dd></div><div><dt>Output</dt><dd>One route emails the business and the lead. The other emails the lead.</dd></div><div><dt>Tools</dt><dd>Webhook, n8n, Google Sheets, email</dd></div><div><dt>My part</dt><dd>Designed and built the workflow at Vynora's request.</dd></div></dl><details><summary>Governance checks I would apply</summary><p>Handle the unconnected webhook error output, validate incoming data, protect the webhook address and review who can open the sheet.</p></details><!-- To add later: testing evidence and successful output --></article><article class="card case"><span class="num">SYSTEM 03 · CRM ROUTING</span><h3>Premium Webhook Lead System (Notion)</h3><a class="shot" href="Screenshot%202026-12-13%20134348.png"><img src="Screenshot%202026-12-13%20134348.png" width="2400" height="1259" alt="n8n workflow: a webhook passes to a timestamp step and an If condition, which creates Notion records and sends emails on two routes" loading="lazy"><span>Full workflow architecture (open full size)</span></a><div class="flow"><span>Webhook</span><i>→</i><span>n8n</span><i>→</i><span>Notion CRM</span><i>→</i><span>Email</span></div><dl class="facts"><div><dt>Business problem</dt><dd>Leads need to reach the CRM, with follow-up emails that match their route.</dd></div><div><dt>Trigger</dt><dd>A webhook receives a lead.</dd></div><div><dt>Processing</dt><dd>n8n adds a timestamp, and an If condition chooses one of two routes that each create a Notion record.</dd></div><div><dt>Output</dt><dd>One route emails the business and the lead. The other emails the lead.</dd></div><div><dt>Tools</dt><dd>Webhook, n8n, Notion, email</dd></div><div><dt>My part</dt><dd>Designed and built the workflow at Vynora's request.</dd></div></dl><details><summary>Governance checks I would apply</summary><p>Handle the unconnected webhook error output, confirm a lawful basis and retention period, and limit access to the Notion records.</p></details><!-- To add later: testing evidence and successful output --></article><!-- NEW AUTOMATIONS: add a new article above this line and a matching list item on the home page -->
+<p style="margin-top:24px"><a class="btn" href="index.html#automation">&larr; Back to portfolio</a></p></section></main>
+<footer class="wrap">&copy; 2026 Sajib Hasan Munna</footer>
+<script>document.getElementById("theme").onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark"}</script>
+</body>
+</html>
